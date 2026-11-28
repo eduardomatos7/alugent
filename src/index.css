@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+/* Alugent brand tokens (from the brand guide / Figma) */
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #12d987;
+  --color-brand-dark: #087a50;
+  --color-brand-soft: #e5f8ef;
+  --color-ink: #111318;
+  --color-surface: #f8faf9;
+  --color-muted: #777f89;
+  --color-line: #e8ecea;
+
+  --color-danger: #c4423b;
+  --color-danger-soft: #fdecea;
+  --color-warning: #a86a06;
+  --color-warning-soft: #fdf3dc;
+}
+
+html,
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
