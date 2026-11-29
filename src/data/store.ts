@@ -1,12 +1,14 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { nowIso, today } from '../lib/demoClock'
+import { formatCurrency } from '../lib/format'
 import { firstName } from '../lib/names'
+import { calculateAdjustedRent } from '../lib/rentAdjustment'
 import { createSeedData } from './seed'
-import type { ActivityEvent, DemoData, Expense, Incident, Message, PaymentMethod } from './types'
+import type { ActivityEvent, DemoData, Expense, Incident, Message, PaymentMethod, RentAdjustment } from './types'
 
 const STORAGE_KEY = 'alugent-demo'
-const STORAGE_VERSION = 2
+const STORAGE_VERSION = 3
 
 export interface RegisterPaymentInput {
   chargeId: string
@@ -18,11 +20,18 @@ export interface RegisterPaymentInput {
 
 export type NewMessage = Omit<Message, 'id' | 'sentAt' | 'simulated'>
 
+export interface ApplyRentAdjustmentInput {
+  leaseId: string
+  indexPercent: number
+  effectiveDate: string
+}
+
 interface DemoActions {
   registerPayment: (input: RegisterPaymentInput) => void
   addExpense: (expense: Omit<Expense, 'id'>) => void
   addIncident: (incident: Omit<Incident, 'id' | 'code' | 'createdAt' | 'updatedAt' | 'updates'>) => Incident
   logMessage: (message: NewMessage) => Message
+  applyRentAdjustment: (input: ApplyRentAdjustmentInput) => RentAdjustment | undefined
   resetDemo: () => void
 }
 
@@ -95,6 +104,32 @@ export const useDemoStore = create<DemoState>()(
         return message
       },
 
+      applyRentAdjustment: ({ leaseId, indexPercent, effectiveDate }) => {
+        const lease = get().leases.find((l) => l.id === leaseId)
+        if (!lease) return undefined
+
+        const adjustment: RentAdjustment = {
+          id: newId('adj'),
+          leaseId,
+          index: lease.adjustmentIndex,
+          indexPercent,
+          previousRent: lease.rentAmount,
+          newRent: calculateAdjustedRent(lease.rentAmount, indexPercent),
+          effectiveDate,
+          appliedAt: today(),
+        }
+        const propertyName = findPropertyNameByLease(get(), leaseId)
+        set((state) => ({
+          leases: state.leases.map((l) => (l.id === leaseId ? { ...l, rentAmount: adjustment.newRent } : l)),
+          rentAdjustments: [adjustment, ...state.rentAdjustments],
+          activity: withActivity(
+            state.activity,
+            `Reajuste aplicado em ${propertyName}: ${formatCurrency(adjustment.previousRent)} para ${formatCurrency(adjustment.newRent)}`,
+          ),
+        }))
+        return adjustment
+      },
+
       resetDemo: () => set(createSeedData()),
     }),
     {
@@ -108,6 +143,11 @@ export const useDemoStore = create<DemoState>()(
 function findTenantNameByLease(data: DemoData, leaseId: string): string {
   const lease = data.leases.find((l) => l.id === leaseId)
   return data.tenants.find((t) => t.id === lease?.tenantId)?.name ?? 'inquilino'
+}
+
+function findPropertyNameByLease(data: DemoData, leaseId: string): string {
+  const lease = data.leases.find((l) => l.id === leaseId)
+  return data.properties.find((p) => p.id === lease?.propertyId)?.name ?? 'imóvel'
 }
 
 function findTenantNameByCharge(data: DemoData, chargeId: string): string {
