@@ -59,18 +59,18 @@ changes to the pages.
 
 ## Status
 
-| Area                                                   | Figma screens     | Status      |
-| ------------------------------------------------------ | ----------------- | ----------- |
-| Dashboard (Visão geral)                                | 01, 28            | Done        |
-| Properties list and details                            | 02, 03, 33        | Done        |
-| New lease wizard                                       | 18–22             | Done        |
-| Rent adjustments and deadlines                         | 14                | Done        |
-| Tenants                                                | 04                | Done        |
-| Contracts and documents                                | 05, 35            | Done        |
-| Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done        |
-| Expense registration                                   | 23, 27            | Placeholder |
-| Incidents with photos and follow-up                    | 15–17, 25, 26, 34 | Done        |
-| Settings                                               | 24                | Placeholder |
+| Area                                                   | Figma screens     | Status |
+| ------------------------------------------------------ | ----------------- | ------ |
+| Dashboard (Visão geral)                                | 01, 28            | Done   |
+| Properties list and details                            | 02, 03, 33        | Done   |
+| New lease wizard                                       | 18–22             | Done   |
+| Rent adjustments and deadlines                         | 14                | Done   |
+| Tenants                                                | 04                | Done   |
+| Contracts and documents                                | 05, 35            | Done   |
+| Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done   |
+| Expense registration                                   | 23, 27            | Done   |
+| Incidents with photos and follow-up                    | 15–17, 25, 26, 34 | Done   |
+| Settings                                               | 24                | Done   |
 
 ## Deploy
 

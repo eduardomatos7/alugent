@@ -1,6 +1,7 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { paths } from '../../../app/routes'
+import { ButtonLink } from '../../../components/ui/Button'
 import { Card, CardHeader } from '../../../components/ui/Card'
 import { StatCard } from '../../../components/ui/StatCard'
 import { Table, TableCell, TableRow } from '../../../components/ui/Table'
@@ -8,7 +9,7 @@ import type { PropertyDetails } from '../../../data/propertySelectors'
 import { formatCurrency, formatCurrencyShort, formatDate, formatMonthLong } from '../../../lib/format'
 import { ChargeStatusBadge } from '../../charges/ChargeStatusBadge'
 
-export function FinanceTab({ details: { charges, expenses } }: { details: PropertyDetails }) {
+export function FinanceTab({ details: { property, charges, expenses } }: { details: PropertyDetails }) {
   const received = charges.reduce((total, c) => total + (c.charge.receivedAmount ?? 0), 0)
   const expensesTotal = expenses.reduce((total, expense) => total + expense.amount, 0)
 
@@ -49,7 +50,14 @@ export function FinanceTab({ details: { charges, expenses } }: { details: Proper
       </section>
 
       <Card className="pb-5">
-        <CardHeader title="Despesas" />
+        <CardHeader
+          title="Despesas"
+          action={
+            <ButtonLink to={paths.newExpenseFor(property.id)} variant="secondary" size="sm">
+              <Plus size={14} /> Registrar despesa
+            </ButtonLink>
+          }
+        />
         {expenses.length === 0 ? (
           <p className="mt-3 px-5 text-xs text-muted">Nenhuma despesa registrada.</p>
         ) : (

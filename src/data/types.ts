@@ -5,6 +5,8 @@ export interface Owner {
   city: string
   pixKey: string
   plan: string
+  reminderDaysBefore: number
+  preferredChannel: MessageChannel
 }
 
 export type PropertyType = 'apartment' | 'house' | 'commercial' | 'studio' | 'loft'

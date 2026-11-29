@@ -3,27 +3,24 @@ import { AppLayout } from './app/layout/AppLayout'
 import { paths } from './app/routes'
 import { AdjustmentsPage } from './features/adjustments/AdjustmentsPage'
 import { ChargeDetailsPage } from './features/charges/ChargeDetailsPage'
-import { ContractDetailsPage } from './features/contracts/ContractDetailsPage'
-import { ContractsPage } from './features/contracts/ContractsPage'
 import { ChargeHistoryPage } from './features/charges/ChargeHistoryPage'
 import { ChargeReminderPage } from './features/charges/ChargeReminderPage'
 import { ChargesPage } from './features/charges/ChargesPage'
 import { RegisterPaymentPage } from './features/charges/RegisterPaymentPage'
+import { ContractDetailsPage } from './features/contracts/ContractDetailsPage'
+import { ContractsPage } from './features/contracts/ContractsPage'
 import { DashboardPage } from './features/dashboard/DashboardPage'
+import { NewExpensePage } from './features/expenses/NewExpensePage'
 import { FinancePage } from './features/finance/FinancePage'
 import { IncidentDetailsPage } from './features/incidents/IncidentDetailsPage'
 import { IncidentsPage } from './features/incidents/IncidentsPage'
 import { NewIncidentPage } from './features/incidents/NewIncidentPage'
 import { LeaseCreatedPage } from './features/leases/LeaseCreatedPage'
 import { NewLeasePage } from './features/leases/NewLeasePage'
-import { ComingSoonPage } from './features/placeholder/ComingSoonPage'
 import { PropertiesPage } from './features/properties/PropertiesPage'
 import { PropertyDetailsPage } from './features/properties/PropertyDetailsPage'
+import { SettingsPage } from './features/settings/SettingsPage'
 import { TenantsPage } from './features/tenants/TenantsPage'
-
-const soon = (title: string, subtitle: string, figmaScreens: string) => (
-  <ComingSoonPage title={title} subtitle={subtitle} figmaScreens={figmaScreens} />
-)
 
 const router = createBrowserRouter([
   {
@@ -39,10 +36,7 @@ const router = createBrowserRouter([
       { path: paths.adjustments, element: <AdjustmentsPage /> },
       { path: paths.contract(), element: <ContractDetailsPage /> },
       { path: paths.finance, element: <FinancePage /> },
-      {
-        path: paths.newExpense,
-        element: soon('Registrar despesa', 'Organize os custos e mantenha seu saldo atualizado.', '23, 27'),
-      },
+      { path: paths.newExpense, element: <NewExpensePage /> },
       { path: paths.charges, element: <ChargesPage /> },
       { path: paths.charge(), element: <ChargeDetailsPage /> },
       { path: paths.registerPayment(), element: <RegisterPaymentPage /> },
@@ -51,10 +45,7 @@ const router = createBrowserRouter([
       { path: paths.incidents, element: <IncidentsPage /> },
       { path: paths.newIncident, element: <NewIncidentPage /> },
       { path: paths.incident(), element: <IncidentDetailsPage /> },
-      {
-        path: paths.settings,
-        element: soon('Configurações', 'Seus dados, preferências e informações de recebimento.', '24'),
-      },
+      { path: paths.settings, element: <SettingsPage /> },
       { path: '*', element: <Navigate to={paths.dashboard} replace /> },
     ],
   },
