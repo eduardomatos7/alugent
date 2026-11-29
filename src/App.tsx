@@ -9,6 +9,8 @@ import { RegisterPaymentPage } from './features/charges/RegisterPaymentPage'
 import { DashboardPage } from './features/dashboard/DashboardPage'
 import { FinancePage } from './features/finance/FinancePage'
 import { ComingSoonPage } from './features/placeholder/ComingSoonPage'
+import { PropertiesPage } from './features/properties/PropertiesPage'
+import { PropertyDetailsPage } from './features/properties/PropertyDetailsPage'
 
 const soon = (title: string, subtitle: string, figmaScreens: string) => (
   <ComingSoonPage title={title} subtitle={subtitle} figmaScreens={figmaScreens} />
@@ -19,14 +21,8 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { path: paths.dashboard, element: <DashboardPage /> },
-      {
-        path: paths.properties,
-        element: soon('Imóveis', 'Cada imóvel, suas informações e o que precisa de atenção.', '02, 33'),
-      },
-      {
-        path: paths.property(),
-        element: soon('Detalhes do imóvel', 'Visão geral, financeiro, contrato e ocorrências.', '03'),
-      },
+      { path: paths.properties, element: <PropertiesPage /> },
+      { path: paths.property(), element: <PropertyDetailsPage /> },
       {
         path: paths.newLease,
         element: soon('Nova locação', 'Cadastre uma locação completa em quatro etapas simples.', '18 a 22'),

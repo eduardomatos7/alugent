@@ -7,8 +7,9 @@ import { Card, CardHeader } from '../../components/ui/Card'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import type { ChargeDetails, UpcomingAdjustment } from '../../data/selectors'
 import type { Incident } from '../../data/types'
-import { formatCurrencyShort, formatDayMonth } from '../../lib/format'
+import { formatCurrencyShort, formatDayMonth, formatMonthName } from '../../lib/format'
 import { firstName } from '../../lib/names'
+import { pluralize } from '../../lib/text'
 
 interface AttentionItem {
   key: string
@@ -17,21 +18,6 @@ interface AttentionItem {
   urgent: boolean
   action: { label: string; to: string; kind: 'button' | 'link' }
 }
-
-const MONTHS = [
-  'janeiro',
-  'fevereiro',
-  'março',
-  'abril',
-  'maio',
-  'junho',
-  'julho',
-  'agosto',
-  'setembro',
-  'outubro',
-  'novembro',
-  'dezembro',
-]
 
 interface AttentionCardProps {
   overdueCharges: ChargeDetails[]
@@ -50,7 +36,7 @@ export function AttentionCard({ overdueCharges, adjustments, openIncidents }: At
     })),
     ...adjustments.slice(0, 1).map((a) => ({
       key: `adj-${a.lease.id}`,
-      title: `Reajuste em ${MONTHS[Number(a.date.slice(5, 7)) - 1]}`,
+      title: `Reajuste em ${formatMonthName(a.date.slice(0, 7))}`,
       detail: `${a.property.name} · ${a.lease.adjustmentIndex}`,
       urgent: false,
       action: { label: 'Ver', to: paths.adjustments, kind: 'link' as const },
@@ -61,7 +47,7 @@ export function AttentionCard({ overdueCharges, adjustments, openIncidents }: At
     const highPriority = openIncidents.filter((i) => i.priority === 'high').length
     items.push({
       key: 'incidents',
-      title: `${openIncidents.length} ${openIncidents.length === 1 ? 'ocorrência aberta' : 'ocorrências abertas'}`,
+      title: pluralize(openIncidents.length, 'ocorrência aberta', 'ocorrências abertas'),
       detail: highPriority > 0 ? `${highPriority} sinalizada como prioridade` : 'Nenhuma prioritária',
       urgent: false,
       action: { label: 'Ver', to: paths.incidents, kind: 'link' },
@@ -72,11 +58,7 @@ export function AttentionCard({ overdueCharges, adjustments, openIncidents }: At
     <Card>
       <CardHeader
         title="Precisa da sua atenção"
-        action={
-          <StatusBadge tone="warning">
-            {items.length} {items.length === 1 ? 'item' : 'itens'}
-          </StatusBadge>
-        }
+        action={<StatusBadge tone="warning">{pluralize(items.length, 'item', 'itens')}</StatusBadge>}
       />
       <ol className="mt-2 px-5 pb-3">
         {items.length === 0 && <li className="py-6 text-center text-sm text-muted">Tudo em dia por aqui. 🎉</li>}
