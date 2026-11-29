@@ -52,7 +52,7 @@ export function findPropertyDetails(data: DemoData, propertyId: string, today: s
       .filter((expense) => expense.propertyId === propertyId)
       .sort((a, b) => b.date.localeCompare(a.date)),
     incidents,
-    nextAdjustmentDate: summary.lease && getNextAdjustmentDate(summary.lease, today),
+    nextAdjustmentDate: summary.lease && getNextAdjustmentDate(data, summary.lease, today),
     recentActivity: buildRecentActivity(data, charges, incidents, summary.lease),
   }
 }

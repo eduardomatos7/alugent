@@ -2,7 +2,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { addMonths, daysBetween, monthRange, parseIsoDate, toIsoDate } from '../lib/dates'
 import { formatMonthShort } from '../lib/format'
 import { useDemoStore } from './store'
-import type { Charge, ChargeStatus, DemoData, Lease, Message, Property, Tenant } from './types'
+import type { Charge, ChargeStatus, DemoData, Lease, Message, Property, RentAdjustment, Tenant } from './types'
 
 export function useDemoData(): DemoData {
   return useDemoStore(
@@ -11,6 +11,7 @@ export function useDemoData(): DemoData {
       properties: s.properties,
       tenants: s.tenants,
       leases: s.leases,
+      rentAdjustments: s.rentAdjustments,
       charges: s.charges,
       expenses: s.expenses,
       incidents: s.incidents,
@@ -131,14 +132,26 @@ function newestFirst(messages: Message[]): Message[] {
   return [...messages].sort((a, b) => b.sentAt.localeCompare(a.sentAt))
 }
 
-export function getNextAdjustmentDate(lease: Lease, today: string): string {
-  const start = parseIsoDate(lease.startDate)
-  const year = parseIsoDate(today).getFullYear()
+function nextAnniversaryAfter(startDate: string, referenceDate: string): string {
+  const start = parseIsoDate(startDate)
+  const year = parseIsoDate(referenceDate).getFullYear()
   for (let y = year; y <= year + 1; y++) {
     const candidate = toIsoDate(new Date(y, start.getMonth(), start.getDate()))
-    if (candidate > today && candidate > lease.startDate) return candidate
+    if (candidate > referenceDate && candidate > startDate) return candidate
   }
   return toIsoDate(new Date(year + 1, start.getMonth(), start.getDate()))
+}
+
+export function getLatestRentAdjustment(data: DemoData, leaseId: string): RentAdjustment | undefined {
+  return data.rentAdjustments
+    .filter((adjustment) => adjustment.leaseId === leaseId)
+    .sort((a, b) => b.effectiveDate.localeCompare(a.effectiveDate))[0]
+}
+
+export function getNextAdjustmentDate(data: DemoData, lease: Lease, today: string): string {
+  const lastEffectiveDate = getLatestRentAdjustment(data, lease.id)?.effectiveDate
+  const referenceDate = lastEffectiveDate && lastEffectiveDate > today ? lastEffectiveDate : today
+  return nextAnniversaryAfter(lease.startDate, referenceDate)
 }
 
 export interface UpcomingAdjustment {
@@ -149,11 +162,15 @@ export interface UpcomingAdjustment {
   daysLeft: number
 }
 
-export function getUpcomingAdjustments(data: DemoData, today: string, withinDays = 60): UpcomingAdjustment[] {
+export function getUpcomingAdjustments(
+  data: DemoData,
+  today: string,
+  withinDays = Number.POSITIVE_INFINITY,
+): UpcomingAdjustment[] {
   return data.leases
     .filter((l) => l.active)
     .map((lease) => {
-      const date = getNextAdjustmentDate(lease, today)
+      const date = getNextAdjustmentDate(data, lease, today)
       return {
         lease,
         date,
@@ -164,6 +181,25 @@ export function getUpcomingAdjustments(data: DemoData, today: string, withinDays
     })
     .filter((a) => a.daysLeft <= withinDays)
     .sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export interface UpcomingLeaseEnd {
+  lease: Lease
+  property: Property
+  tenant: Tenant
+  daysLeft: number
+}
+
+export function getLeasesByEndDate(data: DemoData, today: string): UpcomingLeaseEnd[] {
+  return data.leases
+    .filter((l) => l.active && l.endDate >= today)
+    .map((lease) => ({
+      lease,
+      daysLeft: daysBetween(today, lease.endDate),
+      property: data.properties.find((p) => p.id === lease.propertyId)!,
+      tenant: data.tenants.find((t) => t.id === lease.tenantId)!,
+    }))
+    .sort((a, b) => a.lease.endDate.localeCompare(b.lease.endDate))
 }
 
 export function getOpenIncidents(data: DemoData) {

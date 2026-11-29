@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { AppLayout } from './app/layout/AppLayout'
 import { paths } from './app/routes'
+import { AdjustmentsPage } from './features/adjustments/AdjustmentsPage'
 import { ChargeDetailsPage } from './features/charges/ChargeDetailsPage'
 import { ChargeHistoryPage } from './features/charges/ChargeHistoryPage'
 import { ChargeReminderPage } from './features/charges/ChargeReminderPage'
@@ -32,10 +33,7 @@ const router = createBrowserRouter([
         path: paths.contracts,
         element: soon('Contratos e documentos', 'Documentos seguros e prazos que não passam despercebidos.', '05, 35'),
       },
-      {
-        path: paths.adjustments,
-        element: soon('Reajustes e vencimentos', 'Antecipe prazos e planeje os próximos reajustes.', '14'),
-      },
+      { path: paths.adjustments, element: <AdjustmentsPage /> },
       { path: paths.finance, element: <FinancePage /> },
       {
         path: paths.newExpense,

@@ -41,6 +41,11 @@ export function formatDayMonth(iso: string): string {
   return `${date.getDate()} ${SHORT_MONTHS[date.getMonth()]}`
 }
 
+export function formatDayMonthLong(iso: string): string {
+  const date = parseIsoDate(iso)
+  return `${date.getDate()} de ${LONG_MONTHS[date.getMonth()].toLowerCase()}`
+}
+
 export function formatDateNumeric(iso: string): string {
   return formatDateFull(iso).replace(/\d{2}(\d{2})$/, '$1')
 }

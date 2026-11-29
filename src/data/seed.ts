@@ -237,6 +237,7 @@ export function createSeedData(): DemoData {
       },
     ],
     leases,
+    rentAdjustments: [],
     charges: buildCharges(),
     expenses: [
       {

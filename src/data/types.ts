@@ -49,6 +49,17 @@ export interface Lease {
   active: boolean
 }
 
+export interface RentAdjustment {
+  id: string
+  leaseId: string
+  index: AdjustmentIndex
+  indexPercent: number
+  previousRent: number
+  newRent: number
+  effectiveDate: string
+  appliedAt: string
+}
+
 export type PaymentMethod = 'pix' | 'bank_transfer' | 'cash' | 'boleto'
 
 export interface Charge {
@@ -126,6 +137,7 @@ export interface DemoData {
   properties: Property[]
   tenants: Tenant[]
   leases: Lease[]
+  rentAdjustments: RentAdjustment[]
   charges: Charge[]
   expenses: Expense[]
   incidents: Incident[]
