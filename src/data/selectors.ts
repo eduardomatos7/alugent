@@ -2,9 +2,8 @@ import { useShallow } from 'zustand/react/shallow'
 import { addMonths, daysBetween, monthRange, parseIsoDate, toIsoDate } from '../lib/dates'
 import { formatMonthShort } from '../lib/format'
 import { useDemoStore } from './store'
-import type { Charge, ChargeStatus, DemoData, Lease, Property, Tenant } from './types'
+import type { Charge, ChargeStatus, DemoData, Lease, Message, Property, Tenant } from './types'
 
-/** Reads all demo data with a stable reference (re-renders only when a slice changes). */
 export function useDemoData(): DemoData {
   return useDemoStore(
     useShallow((s) => ({
@@ -83,7 +82,6 @@ export interface MonthPoint {
   received: number
 }
 
-/** Expected vs. received rent for the `count` months ending at `endMonth`. */
 export function getMonthlyHistory(data: DemoData, endMonth: string, count = 6): MonthPoint[] {
   return monthRange(addMonths(endMonth, -(count - 1)), endMonth).map((month) => {
     const summary = getMonthSummary(data, month)
@@ -91,15 +89,48 @@ export function getMonthlyHistory(data: DemoData, endMonth: string, count = 6): 
   })
 }
 
-/** Unpaid charges of a month, earliest due date first. */
-export function getOpenCharges(data: DemoData, month: string, today: string): ChargeDetails[] {
+export function findChargeDetails(data: DemoData, chargeId: string, today: string): ChargeDetails | undefined {
+  const charge = data.charges.find((c) => c.id === chargeId)
+  return charge && getChargeDetails(data, charge, today)
+}
+
+export function getMonthCharges(data: DemoData, month: string, today: string): ChargeDetails[] {
   return data.charges
-    .filter((c) => c.referenceMonth === month && !c.paidAt)
+    .filter((c) => c.referenceMonth === month)
     .map((c) => getChargeDetails(data, c, today))
     .sort((a, b) => a.charge.dueDate.localeCompare(b.charge.dueDate))
 }
 
-/** Next anniversary of the lease start date, when the rent must be adjusted. */
+export function getOpenCharges(data: DemoData, month: string, today: string): ChargeDetails[] {
+  return getMonthCharges(data, month, today).filter((details) => details.status !== 'paid')
+}
+
+export function getChargeMessages(data: DemoData, chargeId: string): Message[] {
+  return newestFirst(data.messages.filter((m) => m.chargeId === chargeId))
+}
+
+export function getMonthMessages(data: DemoData, month: string): Message[] {
+  return newestFirst(data.messages.filter((m) => m.sentAt.startsWith(month)))
+}
+
+export interface MessageDetails {
+  message: Message
+  tenant: Tenant
+}
+
+export function getRecentMessages(data: DemoData, limit: number): MessageDetails[] {
+  return newestFirst(data.messages)
+    .slice(0, limit)
+    .map((message) => {
+      const lease = data.leases.find((l) => l.id === message.leaseId)
+      return { message, tenant: data.tenants.find((t) => t.id === lease?.tenantId)! }
+    })
+}
+
+function newestFirst(messages: Message[]): Message[] {
+  return [...messages].sort((a, b) => b.sentAt.localeCompare(a.sentAt))
+}
+
 export function getNextAdjustmentDate(lease: Lease, today: string): string {
   const start = parseIsoDate(lease.startDate)
   const year = parseIsoDate(today).getFullYear()
