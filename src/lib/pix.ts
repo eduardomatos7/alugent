@@ -1,3 +1,5 @@
+import { removeAccents } from './text'
+
 const PIX_GUI = 'br.gov.bcb.pix'
 const BRL_CURRENCY_CODE = '986'
 const MAX_MERCHANT_NAME_LENGTH = 25
@@ -31,10 +33,6 @@ export function buildPixCopyPasteCode(request: PixPaymentRequest): string {
 
 function emvField(id: string, value: string): string {
   return `${id}${String(value.length).padStart(2, '0')}${value}`
-}
-
-function removeAccents(text: string): string {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '')
 }
 
 function toPixText(text: string, maxLength: number): string {
