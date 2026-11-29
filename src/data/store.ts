@@ -16,6 +16,7 @@ import type {
   IncidentUpdate,
   Lease,
   Message,
+  Owner,
   PaymentMethod,
   Property,
   RentAdjustment,
@@ -23,7 +24,7 @@ import type {
 } from './types'
 
 const STORAGE_KEY = 'alugent-demo'
-const STORAGE_VERSION = 4
+const STORAGE_VERSION = 5
 
 export interface RegisterPaymentInput {
   chargeId: string
@@ -66,6 +67,7 @@ interface DemoActions {
   logMessage: (message: NewMessage) => Message
   applyRentAdjustment: (input: ApplyRentAdjustmentInput) => RentAdjustment | undefined
   createLease: (input: CreateLeaseInput) => Lease
+  updateOwner: (changes: Partial<Omit<Owner, 'plan'>>) => void
   resetDemo: () => void
 }
 
@@ -209,6 +211,8 @@ export const useDemoStore = create<DemoState>()(
         }))
         return lease
       },
+
+      updateOwner: (changes) => set((state) => ({ owner: { ...state.owner, ...changes } })),
 
       resetDemo: () => set(createSeedData()),
     }),
