@@ -17,6 +17,7 @@ import { NewLeasePage } from './features/leases/NewLeasePage'
 import { ComingSoonPage } from './features/placeholder/ComingSoonPage'
 import { PropertiesPage } from './features/properties/PropertiesPage'
 import { PropertyDetailsPage } from './features/properties/PropertyDetailsPage'
+import { TenantsPage } from './features/tenants/TenantsPage'
 
 const soon = (title: string, subtitle: string, figmaScreens: string) => (
   <ComingSoonPage title={title} subtitle={subtitle} figmaScreens={figmaScreens} />
@@ -31,7 +32,7 @@ const router = createBrowserRouter([
       { path: paths.property(), element: <PropertyDetailsPage /> },
       { path: paths.newLease, element: <NewLeasePage /> },
       { path: paths.leaseCreated(), element: <LeaseCreatedPage /> },
-      { path: paths.tenants, element: soon('Inquilinos', 'Pessoas, contratos e locações sempre organizados.', '04') },
+      { path: paths.tenants, element: <TenantsPage /> },
       {
         path: paths.contracts,
         element: soon('Contratos e documentos', 'Documentos seguros e prazos que não passam despercebidos.', '05, 35'),
