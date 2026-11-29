@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Card, CardHeader } from '../../components/ui/Card'
+import { LEASE_END_ALERT_WINDOW_DAYS } from '../../data/contractSelectors'
 import { Notice } from '../../components/ui/Notice'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { StatusBadge } from '../../components/ui/StatusBadge'
@@ -22,8 +23,6 @@ import {
   DEMO_ACCUMULATED_INDEX_PERCENT,
 } from '../../lib/rentAdjustment'
 import { AdjustmentSimulationCard } from './components/AdjustmentSimulationCard'
-
-const LEASE_END_ALERT_WINDOW_DAYS = 90
 
 export function AdjustmentsPage() {
   const data = useDemoData()

@@ -3,6 +3,8 @@ import { AppLayout } from './app/layout/AppLayout'
 import { paths } from './app/routes'
 import { AdjustmentsPage } from './features/adjustments/AdjustmentsPage'
 import { ChargeDetailsPage } from './features/charges/ChargeDetailsPage'
+import { ContractDetailsPage } from './features/contracts/ContractDetailsPage'
+import { ContractsPage } from './features/contracts/ContractsPage'
 import { ChargeHistoryPage } from './features/charges/ChargeHistoryPage'
 import { ChargeReminderPage } from './features/charges/ChargeReminderPage'
 import { ChargesPage } from './features/charges/ChargesPage'
@@ -33,11 +35,9 @@ const router = createBrowserRouter([
       { path: paths.newLease, element: <NewLeasePage /> },
       { path: paths.leaseCreated(), element: <LeaseCreatedPage /> },
       { path: paths.tenants, element: <TenantsPage /> },
-      {
-        path: paths.contracts,
-        element: soon('Contratos e documentos', 'Documentos seguros e prazos que não passam despercebidos.', '05, 35'),
-      },
+      { path: paths.contracts, element: <ContractsPage /> },
       { path: paths.adjustments, element: <AdjustmentsPage /> },
+      { path: paths.contract(), element: <ContractDetailsPage /> },
       { path: paths.finance, element: <FinancePage /> },
       {
         path: paths.newExpense,

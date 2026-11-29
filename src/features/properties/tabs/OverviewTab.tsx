@@ -73,7 +73,8 @@ function VacancyCard({ property }: { property: Property }) {
 }
 
 function FinanceAndContractCard({ lease, details }: { lease: Lease; details: PropertyDetails }) {
-  const { currentCharge, nextAdjustmentDate } = details
+  const { currentCharge } = details
+  const nextAdjustmentDate = details.contract?.nextAdjustmentDate
 
   return (
     <Card className="grid gap-6 p-5 sm:grid-cols-2">

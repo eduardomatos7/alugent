@@ -7,6 +7,7 @@ export const paths = {
   leaseCreated: (id = ':leaseId') => `/locacoes/${id}/cadastrada`,
   tenants: '/inquilinos',
   contracts: '/contratos',
+  contract: (id = ':leaseId') => `/contratos/${id}`,
   adjustments: '/contratos/reajustes',
   finance: '/financeiro',
   newExpense: '/financeiro/despesas/nova',

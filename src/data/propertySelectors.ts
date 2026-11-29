@@ -1,4 +1,5 @@
-import { getChargeDetails, getNextAdjustmentDate, type ChargeDetails } from './selectors'
+import { findContractSummary, type ContractSummary } from './contractSelectors'
+import { getChargeDetails, type ChargeDetails } from './selectors'
 import type { DemoData, Expense, Incident, Lease, Property, Tenant } from './types'
 
 export type OccupancyStatus = 'occupied' | 'vacant'
@@ -24,7 +25,7 @@ export interface PropertyDetails extends PropertySummary {
   currentCharge?: ChargeDetails
   expenses: Expense[]
   incidents: Incident[]
-  nextAdjustmentDate?: string
+  contract?: ContractSummary
   recentActivity: PropertyActivity[]
 }
 
@@ -52,7 +53,7 @@ export function findPropertyDetails(data: DemoData, propertyId: string, today: s
       .filter((expense) => expense.propertyId === propertyId)
       .sort((a, b) => b.date.localeCompare(a.date)),
     incidents,
-    nextAdjustmentDate: summary.lease && getNextAdjustmentDate(data, summary.lease, today),
+    contract: summary.lease && findContractSummary(data, summary.lease.id, today),
     recentActivity: buildRecentActivity(data, charges, incidents, summary.lease),
   }
 }
