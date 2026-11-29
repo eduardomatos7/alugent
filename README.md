@@ -68,7 +68,7 @@ changes to the pages.
 | Tenants, contracts                                     | 04, 05, 35        | Placeholder |
 | Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done        |
 | Expense registration                                   | 23, 27            | Placeholder |
-| Incidents                                              | 15–17, 25, 26, 34 | Placeholder |
+| Incidents with photos and follow-up                    | 15–17, 25, 26, 34 | Done        |
 | Settings                                               | 24                | Placeholder |
 
 ## Deploy

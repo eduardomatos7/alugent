@@ -9,6 +9,9 @@ import { ChargesPage } from './features/charges/ChargesPage'
 import { RegisterPaymentPage } from './features/charges/RegisterPaymentPage'
 import { DashboardPage } from './features/dashboard/DashboardPage'
 import { FinancePage } from './features/finance/FinancePage'
+import { IncidentDetailsPage } from './features/incidents/IncidentDetailsPage'
+import { IncidentsPage } from './features/incidents/IncidentsPage'
+import { NewIncidentPage } from './features/incidents/NewIncidentPage'
 import { ComingSoonPage } from './features/placeholder/ComingSoonPage'
 import { PropertiesPage } from './features/properties/PropertiesPage'
 import { PropertyDetailsPage } from './features/properties/PropertyDetailsPage'
@@ -44,15 +47,9 @@ const router = createBrowserRouter([
       { path: paths.registerPayment(), element: <RegisterPaymentPage /> },
       { path: paths.chargeReminder(), element: <ChargeReminderPage /> },
       { path: paths.chargeHistory(), element: <ChargeHistoryPage /> },
-      {
-        path: paths.incidents,
-        element: soon('Ocorrências', 'Acompanhe cada solicitação, do registro à solução.', '15, 34'),
-      },
-      {
-        path: paths.newIncident,
-        element: soon('Nova ocorrência', 'Registre o problema e organize as próximas providências.', '16, 25'),
-      },
-      { path: paths.incident(), element: soon('Ocorrência', 'Descrição, evidências e acompanhamento.', '17, 26') },
+      { path: paths.incidents, element: <IncidentsPage /> },
+      { path: paths.newIncident, element: <NewIncidentPage /> },
+      { path: paths.incident(), element: <IncidentDetailsPage /> },
       {
         path: paths.settings,
         element: soon('Configurações', 'Seus dados, preferências e informações de recebimento.', '24'),

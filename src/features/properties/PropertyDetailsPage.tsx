@@ -43,7 +43,7 @@ export function PropertyDetailsPage() {
         actions={
           <>
             <StatusBadge tone={occupancyBadge.tone}>{occupancyBadge.label}</StatusBadge>
-            <ButtonLink to={paths.newIncident}>
+            <ButtonLink to={paths.newIncidentFor(property.id)}>
               <Plus size={16} /> Registrar ocorrência
             </ButtonLink>
           </>
