@@ -117,6 +117,8 @@ export function createSeedData(): DemoData {
       city: 'São Paulo, SP',
       pixKey: 'pix@exemplo.com.br',
       plan: 'Plano Essencial',
+      reminderDaysBefore: 2,
+      preferredChannel: 'whatsapp',
     },
     properties: [
       {

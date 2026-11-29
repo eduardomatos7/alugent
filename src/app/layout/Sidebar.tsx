@@ -3,14 +3,14 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '../../components/ui/Logo'
 import { getOpenIncidents, useDemoData } from '../../data/selectors'
-import { useDemoStore } from '../../data/store'
 import { paths } from '../routes'
+import { useResetDemo } from '../useResetDemo'
 import { findSection, sidebarItems } from './navigation'
 
 export function Sidebar() {
   const { pathname } = useLocation()
   const data = useDemoData()
-  const resetDemo = useDemoStore((s) => s.resetDemo)
+  const confirmReset = useResetDemo()
   const activePath = findSection(pathname).path
   const openIncidents = getOpenIncidents(data).length
   const occupied = new Set(data.leases.filter((l) => l.active).map((l) => l.propertyId)).size
@@ -67,9 +67,7 @@ export function Sidebar() {
           </Link>
           <button
             type="button"
-            onClick={() => {
-              if (window.confirm('Reiniciar a demonstração? Todos os dados voltam ao estado inicial.')) resetDemo()
-            }}
+            onClick={confirmReset}
             className="mt-2 block text-[11px] text-muted underline-offset-2 hover:text-ink hover:underline"
           >
             Reiniciar demonstração

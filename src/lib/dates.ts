@@ -10,6 +10,12 @@ export function toIsoDate(date: Date): string {
   return `${y}-${m}-${d}`
 }
 
+export function addDays(isoDate: string, amount: number): string {
+  const date = parseIsoDate(isoDate)
+  date.setDate(date.getDate() + amount)
+  return toIsoDate(date)
+}
+
 export function addMonths(month: string, amount: number): string {
   const [year, m] = month.split('-').map(Number)
   const date = new Date(year, m - 1 + amount, 1)
