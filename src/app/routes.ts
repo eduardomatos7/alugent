@@ -11,6 +11,7 @@ export const paths = {
   adjustments: '/contratos/reajustes',
   finance: '/financeiro',
   newExpense: '/financeiro/despesas/nova',
+  newExpenseFor: (propertyId: string) => `/financeiro/despesas/nova?imovel=${propertyId}`,
   charges: '/cobrancas',
   charge: (id = ':chargeId') => `/cobrancas/${id}`,
   registerPayment: (id = ':chargeId') => `/cobrancas/${id}/recebimento`,
