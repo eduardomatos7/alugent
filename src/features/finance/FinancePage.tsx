@@ -8,6 +8,7 @@ import { Card } from '../../components/ui/Card'
 import { Notice } from '../../components/ui/Notice'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { StatCard } from '../../components/ui/StatCard'
+import { StatusBadge } from '../../components/ui/StatusBadge'
 import { Table, TableCell, TableRow } from '../../components/ui/Table'
 import { getMonthCharges, getMonthSummary, useDemoData, type ChargeDetails } from '../../data/selectors'
 import { currentMonth, today } from '../../lib/demoClock'
@@ -15,10 +16,13 @@ import { formatCurrency, formatCurrencyShort, formatDate, formatDayMonth, format
 import { firstName, shortPropertyName } from '../../lib/names'
 import { ChargeStatusBadge } from '../charges/ChargeStatusBadge'
 import type { PaymentRegisteredState } from '../charges/navigationState'
+import { EXPENSE_CATEGORY_LABELS } from '../expenses/labels'
+import type { ExpenseRegisteredState } from '../expenses/navigationState'
 
 export function FinancePage() {
   const data = useDemoData()
-  const { registeredTenantName, registeredPaidAt } = useNavigationState<PaymentRegisteredState>()
+  const { registeredTenantName, registeredPaidAt, registeredExpenseDescription, registeredExpenseAmount } =
+    useNavigationState<PaymentRegisteredState & ExpenseRegisteredState>()
   const month = currentMonth()
 
   const view = useMemo(() => {
@@ -79,6 +83,12 @@ export function FinancePage() {
         </Notice>
       )}
 
+      {registeredExpenseDescription && registeredExpenseAmount !== undefined && (
+        <Notice title="Despesa registrada com sucesso." withCheck className="mt-4">
+          {registeredExpenseDescription}: {formatCurrency(registeredExpenseAmount)}. O saldo do mês já foi atualizado.
+        </Notice>
+      )}
+
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-[15px] font-bold">Movimentações</h2>
@@ -98,10 +108,24 @@ export function FinancePage() {
         {view.expenses.length === 0 ? (
           <p className="mt-2 text-xs text-muted">Nenhuma despesa registrada neste mês.</p>
         ) : (
-          <ul className="mt-2 flex flex-wrap gap-x-10 gap-y-1 text-xs text-muted">
+          <ul className="mt-2">
             {view.expenses.map((expense) => (
-              <li key={expense.id}>
-                {shortPropertyName(expense.propertyName)} · {expense.description}: {formatCurrency(expense.amount)}
+              <li
+                key={expense.id}
+                className="flex flex-wrap items-center justify-between gap-2 border-b border-line py-2.5 text-xs last:border-0"
+              >
+                <span>
+                  <span className="font-bold">{shortPropertyName(expense.propertyName)}</span>
+                  <span className="text-muted">
+                    {' '}
+                    · {expense.description} · {EXPENSE_CATEGORY_LABELS[expense.category]} ·{' '}
+                    {formatDayMonth(expense.date)}
+                  </span>
+                </span>
+                <span className="flex items-center gap-2">
+                  {!expense.paid && <StatusBadge tone="warning">A pagar</StatusBadge>}
+                  <span className="font-bold">{formatCurrency(expense.amount)}</span>
+                </span>
               </li>
             ))}
           </ul>

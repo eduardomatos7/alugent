@@ -10,6 +10,7 @@ import { ChargeReminderPage } from './features/charges/ChargeReminderPage'
 import { ChargesPage } from './features/charges/ChargesPage'
 import { RegisterPaymentPage } from './features/charges/RegisterPaymentPage'
 import { DashboardPage } from './features/dashboard/DashboardPage'
+import { NewExpensePage } from './features/expenses/NewExpensePage'
 import { FinancePage } from './features/finance/FinancePage'
 import { IncidentDetailsPage } from './features/incidents/IncidentDetailsPage'
 import { IncidentsPage } from './features/incidents/IncidentsPage'
@@ -39,10 +40,7 @@ const router = createBrowserRouter([
       { path: paths.adjustments, element: <AdjustmentsPage /> },
       { path: paths.contract(), element: <ContractDetailsPage /> },
       { path: paths.finance, element: <FinancePage /> },
-      {
-        path: paths.newExpense,
-        element: soon('Registrar despesa', 'Organize os custos e mantenha seu saldo atualizado.', '23, 27'),
-      },
+      { path: paths.newExpense, element: <NewExpensePage /> },
       { path: paths.charges, element: <ChargesPage /> },
       { path: paths.charge(), element: <ChargeDetailsPage /> },
       { path: paths.registerPayment(), element: <RegisterPaymentPage /> },
