@@ -5,16 +5,21 @@ import { formatCurrency } from '../lib/format'
 import { firstName } from '../lib/names'
 import { calculateAdjustedRent } from '../lib/rentAdjustment'
 import { createSeedData } from './seed'
+import { firstDueDate } from '../lib/leaseSchedule'
 import type {
   ActivityEvent,
+  Charge,
   DemoData,
   Expense,
   Incident,
   IncidentStatus,
   IncidentUpdate,
+  Lease,
   Message,
   PaymentMethod,
+  Property,
   RentAdjustment,
+  Tenant,
 } from './types'
 
 const STORAGE_KEY = 'alugent-demo'
@@ -39,6 +44,14 @@ export interface AddIncidentUpdateInput {
   status: IncidentStatus
 }
 
+export type PropertySelection = { existingPropertyId: string } | { newProperty: Omit<Property, 'id' | 'number'> }
+
+export interface CreateLeaseInput {
+  property: PropertySelection
+  tenant: Omit<Tenant, 'id'>
+  lease: Omit<Lease, 'id' | 'propertyId' | 'tenantId' | 'active'>
+}
+
 export interface ApplyRentAdjustmentInput {
   leaseId: string
   indexPercent: number
@@ -52,6 +65,7 @@ interface DemoActions {
   addIncidentUpdate: (input: AddIncidentUpdateInput) => void
   logMessage: (message: NewMessage) => Message
   applyRentAdjustment: (input: ApplyRentAdjustmentInput) => RentAdjustment | undefined
+  createLease: (input: CreateLeaseInput) => Lease
   resetDemo: () => void
 }
 
@@ -165,6 +179,37 @@ export const useDemoStore = create<DemoState>()(
         return adjustment
       },
 
+      createLease: (input) => {
+        const { properties } = get()
+        const property = resolveProperty(input.property, properties)
+        const isNewProperty = !properties.some((p) => p.id === property.id)
+        const tenant: Tenant = { ...input.tenant, id: newId('tenant') }
+        const lease: Lease = {
+          ...input.lease,
+          id: newId('lease'),
+          propertyId: property.id,
+          tenantId: tenant.id,
+          active: true,
+        }
+        const firstDue = firstDueDate(lease.startDate, lease.dueDay)
+        const firstCharge: Charge = {
+          id: `charge-${lease.id}-${firstDue.slice(0, 7)}`,
+          leaseId: lease.id,
+          referenceMonth: firstDue.slice(0, 7),
+          amount: lease.rentAmount,
+          dueDate: firstDue,
+        }
+
+        set((state) => ({
+          properties: isNewProperty ? [...state.properties, property] : state.properties,
+          tenants: [...state.tenants, tenant],
+          leases: [...state.leases, lease],
+          charges: [...state.charges, firstCharge],
+          activity: withActivity(state.activity, `Nova locação cadastrada: ${property.name} · ${tenant.name}`),
+        }))
+        return lease
+      },
+
       resetDemo: () => set(createSeedData()),
     }),
     {
@@ -178,6 +223,17 @@ export const useDemoStore = create<DemoState>()(
 function findTenantNameByLease(data: DemoData, leaseId: string): string {
   const lease = data.leases.find((l) => l.id === leaseId)
   return data.tenants.find((t) => t.id === lease?.tenantId)?.name ?? 'inquilino'
+}
+
+function resolveProperty(selection: PropertySelection, properties: Property[]): Property {
+  if ('existingPropertyId' in selection) {
+    return properties.find((p) => p.id === selection.existingPropertyId)!
+  }
+  return {
+    ...selection.newProperty,
+    id: newId('prop'),
+    number: Math.max(0, ...properties.map((p) => p.number)) + 1,
+  }
 }
 
 function findPropertyNameByLease(data: DemoData, leaseId: string): string {

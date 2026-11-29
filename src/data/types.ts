@@ -15,6 +15,8 @@ export interface Property {
   name: string
   building?: string
   address: string
+  neighborhood?: string
+  zipCode?: string
   city: string
   type: PropertyType
   areaM2: number
