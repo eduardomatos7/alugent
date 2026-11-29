@@ -12,6 +12,8 @@ import { FinancePage } from './features/finance/FinancePage'
 import { IncidentDetailsPage } from './features/incidents/IncidentDetailsPage'
 import { IncidentsPage } from './features/incidents/IncidentsPage'
 import { NewIncidentPage } from './features/incidents/NewIncidentPage'
+import { LeaseCreatedPage } from './features/leases/LeaseCreatedPage'
+import { NewLeasePage } from './features/leases/NewLeasePage'
 import { ComingSoonPage } from './features/placeholder/ComingSoonPage'
 import { PropertiesPage } from './features/properties/PropertiesPage'
 import { PropertyDetailsPage } from './features/properties/PropertyDetailsPage'
@@ -27,10 +29,8 @@ const router = createBrowserRouter([
       { path: paths.dashboard, element: <DashboardPage /> },
       { path: paths.properties, element: <PropertiesPage /> },
       { path: paths.property(), element: <PropertyDetailsPage /> },
-      {
-        path: paths.newLease,
-        element: soon('Nova locação', 'Cadastre uma locação completa em quatro etapas simples.', '18 a 22'),
-      },
+      { path: paths.newLease, element: <NewLeasePage /> },
+      { path: paths.leaseCreated(), element: <LeaseCreatedPage /> },
       { path: paths.tenants, element: soon('Inquilinos', 'Pessoas, contratos e locações sempre organizados.', '04') },
       {
         path: paths.contracts,

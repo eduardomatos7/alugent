@@ -3,6 +3,8 @@ export const paths = {
   properties: '/imoveis',
   property: (id = ':propertyId') => `/imoveis/${id}`,
   newLease: '/locacoes/nova',
+  newLeaseFor: (propertyId: string) => `/locacoes/nova?imovel=${propertyId}`,
+  leaseCreated: (id = ':leaseId') => `/locacoes/${id}/cadastrada`,
   tenants: '/inquilinos',
   contracts: '/contratos',
   adjustments: '/contratos/reajustes',
