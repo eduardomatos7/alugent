@@ -61,6 +61,10 @@ export function formatDateTime(isoDateTime: string): string {
   return `${formatDayMonth(isoDateTime)}, ${isoDateTime.slice(11, 16)}`
 }
 
+export function formatDateOrDateTime(isoValue: string): string {
+  return isoValue.length > 10 ? formatDateTime(isoValue) : formatDayMonth(isoValue)
+}
+
 export function formatMonthLong(month: string): string {
   const [year, m] = month.split('-').map(Number)
   return `${LONG_MONTHS[m - 1]} de ${year}`
