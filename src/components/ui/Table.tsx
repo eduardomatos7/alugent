@@ -25,8 +25,13 @@ export function Table({ headers, children }: TableProps) {
   )
 }
 
-export function TableRow({ children }: { children: ReactNode }) {
-  return <tr className="border-t border-line">{children}</tr>
+interface TableRowProps {
+  children: ReactNode
+  selected?: boolean
+}
+
+export function TableRow({ children, selected }: TableRowProps) {
+  return <tr className={clsx('border-t border-line', selected && 'bg-brand-soft/60')}>{children}</tr>
 }
 
 interface TableCellProps {
