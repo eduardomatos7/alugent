@@ -65,7 +65,7 @@ function VacancyCard({ property }: { property: Property }) {
       <p className="mt-1 text-xs text-muted">Sem locação ativa no momento.</p>
       <p className="mt-4 text-xs text-muted">Aluguel anunciado</p>
       <p className="text-xl font-extrabold">{formatCurrency(property.listedRent)}</p>
-      <ButtonLink to={paths.newLease} className="mt-4">
+      <ButtonLink to={paths.newLeaseFor(property.id)} className="mt-4">
         Cadastrar locação
       </ButtonLink>
     </Card>

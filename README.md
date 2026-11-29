@@ -63,7 +63,7 @@ changes to the pages.
 | ------------------------------------------------------ | ----------------- | ----------- |
 | Dashboard (Visão geral)                                | 01, 28            | Done        |
 | Properties list and details                            | 02, 03, 33        | Done        |
-| New lease wizard                                       | 18–22             | Placeholder |
+| New lease wizard                                       | 18–22             | Done        |
 | Rent adjustments and deadlines                         | 14                | Done        |
 | Tenants, contracts                                     | 04, 05, 35        | Placeholder |
 | Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done        |

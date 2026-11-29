@@ -8,16 +8,22 @@ interface FieldProps {
   label: string
   htmlFor: string
   children: ReactNode
+  error?: string
   className?: string
 }
 
-export function Field({ label, htmlFor, children, className }: FieldProps) {
+export function Field({ label, htmlFor, children, error, className }: FieldProps) {
   return (
     <div className={className}>
       <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-bold text-ink">
         {label}
       </label>
       {children}
+      {error && (
+        <p id={`${htmlFor}-error`} role="alert" className="mt-1 text-[11px] text-danger">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

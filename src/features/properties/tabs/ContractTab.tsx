@@ -7,13 +7,17 @@ import { StatusBadge } from '../../../components/ui/StatusBadge'
 import type { PropertyDetails } from '../../../data/propertySelectors'
 import { formatCurrency, formatDateFull, formatMonthYearShort, formatPercent } from '../../../lib/format'
 
-export function ContractTab({ details: { lease, tenant, nextAdjustmentDate } }: { details: PropertyDetails }) {
+export function ContractTab({
+  details: { property, lease, tenant, nextAdjustmentDate },
+}: {
+  details: PropertyDetails
+}) {
   if (!lease || !tenant) {
     return (
       <Card className="flex flex-col items-start p-6">
         <h2 className="text-[15px] font-bold">Sem contrato ativo</h2>
         <p className="mt-1 text-xs text-muted">Cadastre uma locação para associar o contrato a este imóvel.</p>
-        <ButtonLink to={paths.newLease} className="mt-4">
+        <ButtonLink to={paths.newLeaseFor(property.id)} className="mt-4">
           Cadastrar locação
         </ButtonLink>
       </Card>
