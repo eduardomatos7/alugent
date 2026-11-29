@@ -15,6 +15,7 @@ export const paths = {
   chargeHistory: (id = ':chargeId') => `/cobrancas/${id}/historico`,
   incidents: '/ocorrencias',
   newIncident: '/ocorrencias/nova',
+  newIncidentFor: (propertyId: string) => `/ocorrencias/nova?imovel=${propertyId}`,
   incident: (id = ':incidentId') => `/ocorrencias/${id}`,
   settings: '/configuracoes',
 } as const

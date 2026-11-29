@@ -5,10 +5,20 @@ import { formatCurrency } from '../lib/format'
 import { firstName } from '../lib/names'
 import { calculateAdjustedRent } from '../lib/rentAdjustment'
 import { createSeedData } from './seed'
-import type { ActivityEvent, DemoData, Expense, Incident, Message, PaymentMethod, RentAdjustment } from './types'
+import type {
+  ActivityEvent,
+  DemoData,
+  Expense,
+  Incident,
+  IncidentStatus,
+  IncidentUpdate,
+  Message,
+  PaymentMethod,
+  RentAdjustment,
+} from './types'
 
 const STORAGE_KEY = 'alugent-demo'
-const STORAGE_VERSION = 3
+const STORAGE_VERSION = 4
 
 export interface RegisterPaymentInput {
   chargeId: string
@@ -20,6 +30,15 @@ export interface RegisterPaymentInput {
 
 export type NewMessage = Omit<Message, 'id' | 'sentAt' | 'simulated'>
 
+export type NewIncident = Omit<Incident, 'id' | 'code' | 'createdAt' | 'updatedAt' | 'updates'>
+
+export interface AddIncidentUpdateInput {
+  incidentId: string
+  title: string
+  description: string
+  status: IncidentStatus
+}
+
 export interface ApplyRentAdjustmentInput {
   leaseId: string
   indexPercent: number
@@ -29,7 +48,8 @@ export interface ApplyRentAdjustmentInput {
 interface DemoActions {
   registerPayment: (input: RegisterPaymentInput) => void
   addExpense: (expense: Omit<Expense, 'id'>) => void
-  addIncident: (incident: Omit<Incident, 'id' | 'code' | 'createdAt' | 'updatedAt' | 'updates'>) => Incident
+  addIncident: (incident: NewIncident) => Incident
+  addIncidentUpdate: (input: AddIncidentUpdateInput) => void
   logMessage: (message: NewMessage) => Message
   applyRentAdjustment: (input: ApplyRentAdjustmentInput) => RentAdjustment | undefined
   resetDemo: () => void
@@ -78,17 +98,32 @@ export const useDemoStore = create<DemoState>()(
           updates: [
             {
               id: newId('upd'),
-              date: today(),
+              date: nowIso(),
               title: 'Ocorrência criada',
-              description: 'Registrada pelo proprietário.',
+              description:
+                input.photoUrls.length > 0
+                  ? 'Problema registrado com fotografia.'
+                  : 'Problema registrado pelo proprietário.',
+              status: input.status,
             },
           ],
         }
         set((state) => ({
           incidents: [incident, ...state.incidents],
-          activity: withActivity(state.activity, `Ocorrência ${incident.code} aberta`),
+          activity: withActivity(state.activity, `Ocorrência ${incident.code} aberta: ${incident.title}`),
         }))
         return incident
+      },
+
+      addIncidentUpdate: ({ incidentId, title, description, status }) => {
+        const update: IncidentUpdate = { id: newId('upd'), date: nowIso(), title, description, status }
+        const incident = get().incidents.find((i) => i.id === incidentId)
+        set((state) => ({
+          incidents: state.incidents.map((i) =>
+            i.id === incidentId ? { ...i, status, updatedAt: today(), updates: [...i.updates, update] } : i,
+          ),
+          activity: withActivity(state.activity, `Ocorrência ${incident?.code ?? ''} atualizada: ${title}`),
+        }))
       },
 
       logMessage: (input) => {

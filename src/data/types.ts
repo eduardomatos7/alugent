@@ -96,6 +96,7 @@ export interface IncidentUpdate {
   date: string
   title: string
   description: string
+  status?: IncidentStatus
 }
 
 export interface Incident {
