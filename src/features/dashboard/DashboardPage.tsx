@@ -15,6 +15,7 @@ import {
 } from '../../data/selectors'
 import { currentMonth, today } from '../../lib/demoClock'
 import { formatCurrency, formatCurrencyShort, formatDayMonth, formatMonthLong, formatPercent } from '../../lib/format'
+import { ADJUSTMENT_ALERT_WINDOW_DAYS } from '../../lib/rentAdjustment'
 import { AttentionCard } from './AttentionCard'
 import { FinanceChart } from './FinanceChart'
 import { UpcomingDueTable } from './UpcomingDueTable'
@@ -30,7 +31,7 @@ export function DashboardPage() {
       history: getMonthlyHistory(data, month, 6),
       openCharges,
       overdueCharges: openCharges.filter((c) => c.status === 'overdue'),
-      adjustments: getUpcomingAdjustments(data, today(), 60),
+      adjustments: getUpcomingAdjustments(data, today(), ADJUSTMENT_ALERT_WINDOW_DAYS),
       openIncidents: getOpenIncidents(data),
     }
   }, [data, month])
@@ -79,7 +80,9 @@ export function DashboardPage() {
         <StatCard
           label="Imóveis ocupados"
           value={`${summary.occupiedProperties} de ${summary.totalProperties}`}
-          hint={vacant > 0 ? `${vacant} ${vacant === 1 ? 'imóvel disponível' : 'imóveis disponíveis'}` : 'Carteira completa'}
+          hint={
+            vacant > 0 ? `${vacant} ${vacant === 1 ? 'imóvel disponível' : 'imóveis disponíveis'}` : 'Carteira completa'
+          }
         />
       </div>
 

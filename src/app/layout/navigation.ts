@@ -15,7 +15,6 @@ export interface NavItem {
   label: string
   path: string
   icon: LucideIcon
-  /** Shows the number of open incidents next to the label. */
   showIncidentCount?: boolean
 }
 
@@ -30,14 +29,12 @@ export const sidebarItems: NavItem[] = [
   { label: 'Configurações', path: paths.settings, icon: Settings },
 ]
 
-/** Bottom tab bar on phones (Figma screens 28–32). */
 export const mobileTabs: NavItem[] = [
   { label: 'Visão geral', path: paths.dashboard, icon: LayoutGrid },
   { label: 'Financeiro', path: paths.finance, icon: CreditCard },
   { label: 'Cobrança', path: paths.charges, icon: MessageCircle },
 ]
 
-/** Finds the section a URL belongs to, used for the breadcrumb and active states. */
 export function findSection(pathname: string): NavItem {
   const match = sidebarItems
     .filter((item) => item.path !== paths.dashboard)

@@ -1,14 +1,13 @@
-/**
- * URL paths are in Portuguese (what the user sees in the browser);
- * everything else in the codebase is in English.
- */
 export const paths = {
   dashboard: '/',
   properties: '/imoveis',
   property: (id = ':propertyId') => `/imoveis/${id}`,
   newLease: '/locacoes/nova',
+  newLeaseFor: (propertyId: string) => `/locacoes/nova?imovel=${propertyId}`,
+  leaseCreated: (id = ':leaseId') => `/locacoes/${id}/cadastrada`,
   tenants: '/inquilinos',
   contracts: '/contratos',
+  contract: (id = ':leaseId') => `/contratos/${id}`,
   adjustments: '/contratos/reajustes',
   finance: '/financeiro',
   newExpense: '/financeiro/despesas/nova',
@@ -19,6 +18,7 @@ export const paths = {
   chargeHistory: (id = ':chargeId') => `/cobrancas/${id}/historico`,
   incidents: '/ocorrencias',
   newIncident: '/ocorrencias/nova',
+  newIncidentFor: (propertyId: string) => `/ocorrencias/nova?imovel=${propertyId}`,
   incident: (id = ':incidentId') => `/ocorrencias/${id}`,
   settings: '/configuracoes',
 } as const

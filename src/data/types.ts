@@ -1,5 +1,3 @@
-/** Domain model for the Alugent demo. All dates are ISO strings (YYYY-MM-DD). */
-
 export interface Owner {
   name: string
   email: string
@@ -13,18 +11,18 @@ export type PropertyType = 'apartment' | 'house' | 'commercial' | 'studio' | 'lo
 
 export interface Property {
   id: string
-  /** Display order number shown on the property card (01, 02...). */
   number: number
   name: string
   building?: string
   address: string
+  neighborhood?: string
+  zipCode?: string
   city: string
   type: PropertyType
   areaM2: number
   bedrooms: number
   bathrooms: number
   parkingSpots: number
-  /** Rent asked when the property is vacant. */
   listedRent: number
 }
 
@@ -48,11 +46,20 @@ export interface Lease {
   endDate: string
   adjustmentIndex: AdjustmentIndex
   contractFileName: string
-  /** Late fee charged once, as a percentage of the rent. */
   lateFeePercent: number
-  /** Interest per month of delay, as a percentage of the rent. */
   monthlyInterestPercent: number
   active: boolean
+}
+
+export interface RentAdjustment {
+  id: string
+  leaseId: string
+  index: AdjustmentIndex
+  indexPercent: number
+  previousRent: number
+  newRent: number
+  effectiveDate: string
+  appliedAt: string
 }
 
 export type PaymentMethod = 'pix' | 'bank_transfer' | 'cash' | 'boleto'
@@ -60,7 +67,6 @@ export type PaymentMethod = 'pix' | 'bank_transfer' | 'cash' | 'boleto'
 export interface Charge {
   id: string
   leaseId: string
-  /** YYYY-MM */
   referenceMonth: string
   amount: number
   dueDate: string
@@ -92,6 +98,7 @@ export interface IncidentUpdate {
   date: string
   title: string
   description: string
+  status?: IncidentStatus
 }
 
 export interface Incident {
@@ -117,10 +124,8 @@ export interface Message {
   chargeId?: string
   channel: MessageChannel
   kind: MessageKind
-  /** ISO date-time */
   sentAt: string
   body: string
-  /** Demo messages are never really sent. */
   simulated: boolean
 }
 
@@ -135,6 +140,7 @@ export interface DemoData {
   properties: Property[]
   tenants: Tenant[]
   leases: Lease[]
+  rentAdjustments: RentAdjustment[]
   charges: Charge[]
   expenses: Expense[]
   incidents: Incident[]
