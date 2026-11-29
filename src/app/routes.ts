@@ -1,7 +1,3 @@
-/**
- * URL paths are in Portuguese (what the user sees in the browser);
- * everything else in the codebase is in English.
- */
 export const paths = {
   dashboard: '/',
   properties: '/imoveis',

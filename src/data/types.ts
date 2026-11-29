@@ -1,5 +1,3 @@
-/** Domain model for the Alugent demo. All dates are ISO strings (YYYY-MM-DD). */
-
 export interface Owner {
   name: string
   email: string
@@ -13,7 +11,6 @@ export type PropertyType = 'apartment' | 'house' | 'commercial' | 'studio' | 'lo
 
 export interface Property {
   id: string
-  /** Display order number shown on the property card (01, 02...). */
   number: number
   name: string
   building?: string
@@ -24,7 +21,6 @@ export interface Property {
   bedrooms: number
   bathrooms: number
   parkingSpots: number
-  /** Rent asked when the property is vacant. */
   listedRent: number
 }
 
@@ -48,9 +44,7 @@ export interface Lease {
   endDate: string
   adjustmentIndex: AdjustmentIndex
   contractFileName: string
-  /** Late fee charged once, as a percentage of the rent. */
   lateFeePercent: number
-  /** Interest per month of delay, as a percentage of the rent. */
   monthlyInterestPercent: number
   active: boolean
 }
@@ -60,7 +54,6 @@ export type PaymentMethod = 'pix' | 'bank_transfer' | 'cash' | 'boleto'
 export interface Charge {
   id: string
   leaseId: string
-  /** YYYY-MM */
   referenceMonth: string
   amount: number
   dueDate: string
@@ -117,10 +110,8 @@ export interface Message {
   chargeId?: string
   channel: MessageChannel
   kind: MessageKind
-  /** ISO date-time */
   sentAt: string
   body: string
-  /** Demo messages are never really sent. */
   simulated: boolean
 }
 

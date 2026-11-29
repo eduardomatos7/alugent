@@ -1,5 +1,3 @@
-/** Helpers for ISO date strings (YYYY-MM-DD) and months (YYYY-MM). */
-
 export function parseIsoDate(iso: string): Date {
   const [year, month, day] = iso.slice(0, 10).split('-').map(Number)
   return new Date(year, month - 1, day)
@@ -18,7 +16,6 @@ export function addMonths(month: string, amount: number): string {
   return toIsoDate(date).slice(0, 7)
 }
 
-/** Builds the due date of a month, clamping the day to the month's length. */
 export function dueDateFor(month: string, dueDay: number): string {
   const [year, m] = month.split('-').map(Number)
   const lastDay = new Date(year, m, 0).getDate()
@@ -30,7 +27,6 @@ export function daysBetween(fromIso: string, toIso: string): number {
   return Math.round(ms / 86_400_000)
 }
 
-/** Lists months from `start` to `end`, inclusive. */
 export function monthRange(start: string, end: string): string[] {
   const months: string[] = []
   for (let month = start; month <= end; month = addMonths(month, 1)) {

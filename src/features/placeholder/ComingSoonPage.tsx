@@ -7,11 +7,9 @@ import { PageHeader } from '../../components/ui/PageHeader'
 interface ComingSoonPageProps {
   title: string
   subtitle: string
-  /** Figma frames this page will implement, e.g. "02, 03, 33". */
   figmaScreens: string
 }
 
-/** Temporary page for sections that are not built yet. */
 export function ComingSoonPage({ title, subtitle, figmaScreens }: ComingSoonPageProps) {
   return (
     <>

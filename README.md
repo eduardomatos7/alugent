@@ -22,6 +22,7 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # type-check + production build in dist/
 npm run lint
+npm run format   # Prettier
 ```
 
 ## Project structure
@@ -58,14 +59,15 @@ changes to the pages.
 
 ## Status
 
-| Area | Figma screens | Status |
-| --- | --- | --- |
-| Dashboard (Visão geral) | 01, 28 | Done |
-| Properties, new lease wizard | 02, 03, 18–22, 33 | Placeholder |
-| Tenants, contracts, adjustments | 04, 05, 14, 35 | Placeholder |
-| Finance, charges, Pix, payment registration | 06–13, 23, 27, 29–32 | Placeholder |
-| Incidents | 15–17, 25, 26, 34 | Placeholder |
-| Settings | 24 | Placeholder |
+| Area                                                   | Figma screens     | Status      |
+| ------------------------------------------------------ | ----------------- | ----------- |
+| Dashboard (Visão geral)                                | 01, 28            | Done        |
+| Properties, new lease wizard                           | 02, 03, 18–22, 33 | Placeholder |
+| Tenants, contracts, adjustments                        | 04, 05, 14, 35    | Placeholder |
+| Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done        |
+| Expense registration                                   | 23, 27            | Placeholder |
+| Incidents                                              | 15–17, 25, 26, 34 | Placeholder |
+| Settings                                               | 24                | Placeholder |
 
 ## Deploy
 

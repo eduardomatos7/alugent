@@ -59,7 +59,10 @@ export function Sidebar() {
         </div>
         <div className="px-1">
           <p className="text-xs font-bold">{data.owner.name}</p>
-          <Link to={paths.settings} className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] text-muted hover:text-ink">
+          <Link
+            to={paths.settings}
+            className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] text-muted hover:text-ink"
+          >
             Minha conta <ArrowUpRight size={12} />
           </Link>
           <button
