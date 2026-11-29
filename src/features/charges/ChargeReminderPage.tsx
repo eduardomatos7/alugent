@@ -38,7 +38,7 @@ function ReminderForm({ view }: { view: ChargeView }) {
   const { charge, status, lease, tenant, property, owner, amountDue, pixCode } = view
 
   const kind = reminderKindFor(status, charge.dueDate, today())
-  const [channel, setChannel] = useState<MessageChannel>('whatsapp')
+  const [channel, setChannel] = useState<MessageChannel>(owner.preferredChannel)
   const [message, setMessage] = useState(() =>
     buildReminderMessage({
       kind,

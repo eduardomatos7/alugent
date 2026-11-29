@@ -17,6 +17,7 @@ import {
 } from '../../data/selectors'
 import { currentMonth, today } from '../../lib/demoClock'
 import { formatCurrency, formatCurrencyShort, formatDate, formatDateTime, formatDayMonth } from '../../lib/format'
+import { addDays } from '../../lib/dates'
 import { shortPropertyName } from '../../lib/names'
 import { ChargeStatusBadge } from './ChargeStatusBadge'
 import { CHANNEL_LABELS, MESSAGE_KIND_LABELS } from './labels'
@@ -74,7 +75,11 @@ export function ChargesPage() {
         ) : (
           <Table headers={['Inquilino / Imóvel', 'Vencimento', 'Valor', 'Situação', 'Ação']}>
             {view.openCharges.map((details) => (
-              <OpenChargeRow key={details.charge.id} details={details} />
+              <OpenChargeRow
+                key={details.charge.id}
+                details={details}
+                reminderDaysBefore={data.owner.reminderDaysBefore}
+              />
             ))}
           </Table>
         )}
@@ -95,8 +100,9 @@ export function ChargesPage() {
   )
 }
 
-function OpenChargeRow({ details }: { details: ChargeDetails }) {
+function OpenChargeRow({ details, reminderDaysBefore }: { details: ChargeDetails; reminderDaysBefore: number }) {
   const { charge, status, tenant, property } = details
+  const suggestedReminderDate = addDays(charge.dueDate, -reminderDaysBefore)
   return (
     <TableRow>
       <TableCell className="font-bold">
@@ -116,6 +122,9 @@ function OpenChargeRow({ details }: { details: ChargeDetails }) {
         >
           Preparar lembrete <ArrowRight size={13} />
         </Link>
+        {status === 'pending' && (
+          <span className="block text-[11px] text-muted">Sugerido em {formatDayMonth(suggestedReminderDate)}</span>
+        )}
       </TableCell>
     </TableRow>
   )
