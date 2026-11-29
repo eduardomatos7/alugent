@@ -20,6 +20,7 @@ function classesFor(variant: Variant, size: Size, className?: string) {
   return clsx(
     'inline-flex items-center justify-center gap-1.5 rounded-lg whitespace-nowrap transition',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark',
+    'disabled:cursor-not-allowed disabled:opacity-50',
     variant !== 'ghost' && sizeClasses[size],
     variant === 'ghost' && 'text-xs',
     variantClasses[variant],

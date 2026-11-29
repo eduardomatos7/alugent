@@ -8,6 +8,7 @@ import { StatusBadge } from '../../components/ui/StatusBadge'
 import type { ChargeDetails, UpcomingAdjustment } from '../../data/selectors'
 import type { Incident } from '../../data/types'
 import { formatCurrencyShort, formatDayMonth } from '../../lib/format'
+import { firstName } from '../../lib/names'
 
 interface AttentionItem {
   key: string
@@ -17,7 +18,20 @@ interface AttentionItem {
   action: { label: string; to: string; kind: 'button' | 'link' }
 }
 
-const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const MONTHS = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+]
 
 interface AttentionCardProps {
   overdueCharges: ChargeDetails[]
@@ -29,7 +43,7 @@ export function AttentionCard({ overdueCharges, adjustments, openIncidents }: At
   const items: AttentionItem[] = [
     ...overdueCharges.map((c) => ({
       key: c.charge.id,
-      title: `Aluguel de ${c.tenant.name.split(' ')[0]} em atraso`,
+      title: `Aluguel de ${firstName(c.tenant.name)} em atraso`,
       detail: `${formatCurrencyShort(c.charge.amount)} · venceu em ${formatDayMonth(c.charge.dueDate)}`,
       urgent: true,
       action: { label: 'Lembrar', to: paths.chargeReminder(c.charge.id), kind: 'button' as const },
@@ -58,7 +72,11 @@ export function AttentionCard({ overdueCharges, adjustments, openIncidents }: At
     <Card>
       <CardHeader
         title="Precisa da sua atenção"
-        action={<StatusBadge tone="warning">{items.length} {items.length === 1 ? 'item' : 'itens'}</StatusBadge>}
+        action={
+          <StatusBadge tone="warning">
+            {items.length} {items.length === 1 ? 'item' : 'itens'}
+          </StatusBadge>
+        }
       />
       <ol className="mt-2 px-5 pb-3">
         {items.length === 0 && <li className="py-6 text-center text-sm text-muted">Tudo em dia por aqui. 🎉</li>}
