@@ -68,7 +68,7 @@ changes to the pages.
 | Tenants                                                | 04                | Done        |
 | Contracts and documents                                | 05, 35            | Done        |
 | Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done        |
-| Expense registration                                   | 23, 27            | Placeholder |
+| Expense registration                                   | 23, 27            | Done        |
 | Incidents with photos and follow-up                    | 15–17, 25, 26, 34 | Done        |
 | Settings                                               | 24                | Placeholder |
 
