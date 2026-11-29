@@ -62,7 +62,8 @@ changes to the pages.
 | Area                                                   | Figma screens     | Status      |
 | ------------------------------------------------------ | ----------------- | ----------- |
 | Dashboard (Visão geral)                                | 01, 28            | Done        |
-| Properties, new lease wizard                           | 02, 03, 18–22, 33 | Placeholder |
+| Properties list and details                            | 02, 03, 33        | Done        |
+| New lease wizard                                       | 18–22             | Placeholder |
 | Tenants, contracts, adjustments                        | 04, 05, 14, 35    | Placeholder |
 | Finance, charges, Pix, reminders, payment registration | 06–13, 29–32      | Done        |
 | Expense registration                                   | 23, 27            | Placeholder |
