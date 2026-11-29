@@ -49,7 +49,10 @@ export function FinanceChart({ data }: { data: MonthPoint[] }) {
             />
             <Tooltip
               cursor={{ fill: '#F4F6F5' }}
-              formatter={(value: number, name: string) => [formatCurrency(value), name === 'expected' ? 'Previsto' : 'Recebido']}
+              formatter={(value: number, name: string) => [
+                formatCurrency(value),
+                name === 'expected' ? 'Previsto' : 'Recebido',
+              ]}
               contentStyle={{ borderRadius: 10, border: '1px solid #E8ECEA', fontSize: 12 }}
             />
             <Bar dataKey="expected" fill={EXPECTED_COLOR} radius={[3, 3, 0, 0]} maxBarSize={18} />

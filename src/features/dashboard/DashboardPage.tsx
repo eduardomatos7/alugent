@@ -79,7 +79,9 @@ export function DashboardPage() {
         <StatCard
           label="Imóveis ocupados"
           value={`${summary.occupiedProperties} de ${summary.totalProperties}`}
-          hint={vacant > 0 ? `${vacant} ${vacant === 1 ? 'imóvel disponível' : 'imóveis disponíveis'}` : 'Carteira completa'}
+          hint={
+            vacant > 0 ? `${vacant} ${vacant === 1 ? 'imóvel disponível' : 'imóveis disponíveis'}` : 'Carteira completa'
+          }
         />
       </div>
 
