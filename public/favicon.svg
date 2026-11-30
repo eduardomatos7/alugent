@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#111318"/>
-  <path d="M7 16 16 8l9 8" fill="none" stroke="#12D987" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="13" y="17" width="6" height="6" rx="1" fill="#12D987"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#111318"/>
+<!-- Geometric A, with the apex extended into a clean roof overhang. -->
+<path d="M256 118 L386 365 H338 L256 206 L174 365 H126 Z" fill="#F8F9FA"/>
+<!-- Green crossbar acts as the A bar and a house beam. -->
+<path d="M186 278 H326" stroke="#12D987" stroke-width="28" stroke-linecap="round"/>
+<!-- A square window keeps the house reference without a literal house pictogram. -->
+<rect x="226" y="308" width="60" height="57" rx="9" fill="#12D987"/>
+<path d="M256 309 V364 M227 336 H285" stroke="#111318" stroke-width="8"/>
 </svg>
